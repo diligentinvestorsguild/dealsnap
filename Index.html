@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DealSnap — Instant Real Estate Deal Analyzer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased">
+  <div class="max-w-5xl mx-auto px-4 py-10">
+    <!-- Header -->
+    <header class="flex flex-col md:flex-row md:items-center md:justify-between mb-8 pb-6 border-b border-slate-800">
+      <div>
+        <span class="text-xs font-semibold uppercase tracking-widest text-emerald-400">Free Investor Tool</span>
+        <h1 class="text-3xl font-bold tracking-tight mt-1">DealSnap</h1>
+        <p class="text-slate-400 text-sm mt-1">Underwrite any rental property in 30 seconds. Print or save as PDF for lenders.</p>
+      </div>
+      <button onclick="window.print()" class="mt-4 md:mt-0 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold px-5 py-2.5 rounded-lg text-sm transition print:hidden">
+        Print / Save PDF Report
+      </button>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <!-- Inputs -->
+      <div class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
+        <h2 class="text-lg font-semibold mb-2">Property Numbers</h2>
+
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Property Address (Optional)</label>
+          <input id="address" type="text" placeholder="123 Oak St, Anaheim, CA" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500" oninput="calc()" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Purchase Price ($)</label>
+            <input id="price" type="number" value="350000" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500" oninput="calc()" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Down Payment (%)</label>
+            <input id="downPct" type="number" value="20" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500" oninput="calc()" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Interest Rate (%)</label>
+            <input id="rate" type="number" step="0.1" value="6.5" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500" oninput="calc()" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Loan Term (Years)</label>
+            <input id="term" type="number" value="30" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500" oninput="calc()" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Rehab + Closing ($)</label>
+            <input id="rehab" type="number" value="15000" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500" oninput="calc()" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Monthly Rent ($)</label>
+            <input id="rent" type="number" value="2950" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500" oninput="calc()" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Taxes & Ins. / mo ($)</label>
+            <input id="taxesIns" type="number" value="420" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500" oninput="calc()" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Vacancy + Maint. (%)</label>
+            <input id="reservePct" type="number" value="15" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500" oninput="calc()" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Results Dashboard -->
+      <div class="lg:col-span-7 space-y-6">
+        <div id="verdictBox" class="rounded-2xl p-6 border bg-slate-900 border-slate-800">
+          <p class="text-xs uppercase tracking-widest text-slate-400">Deal Verdict</p>
+          <div class="flex items-baseline justify-between mt-2">
+            <h2 id="verdictText" class="text-2xl font-bold">—</h2>
+            <span id="cashFlowBadge" class="text-3xl font-extrabold">$0/mo</span>
+          </div>
+          <p id="addressDisplay" class="text-sm text-slate-400 mt-2">Property analysis summary</p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+            <p class="text-xs text-slate-400">Cash Needed</p>
+            <p id="totalCash" class="text-lg font-bold mt-1">$0</p>
+          </div>
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+            <p class="text-xs text-slate-400">Cash-on-Cash</p>
+            <p id="coc" class="text-lg font-bold mt-1">0%</p>
+          </div>
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+            <p class="text-xs text-slate-400">Cap Rate</p>
+            <p id="capRate" class="text-lg font-bold mt-1">0%</p>
+          </div>
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+            <p class="text-xs text-slate-400">1% Rule</p>
+            <p id="onePct" class="text-lg font-bold mt-1">0%</p>
+          </div>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+          <h3 class="text-sm font-semibold text-slate-300 mb-4">Monthly Breakdown</h3>
+          <div class="space-y-2.5 text-sm">
+            <div class="flex justify-between"><span class="text-slate-400">Gross Monthly Rent</span><span id="outRent" class="font-medium text-emerald-400">$0</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">Mortgage (P&I)</span><span id="outPI" class="font-medium">-$0</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">Taxes & Insurance</span><span id="outTI" class="font-medium">-$0</span></div>
+            <div class="flex justify-between"><span class="text-slate-400">Vacancy & Maintenance Reserve</span><span id="outReserve" class="font-medium">-$0</span></div>
+            <div class="flex justify-between pt-3 border-t border-slate-800 font-bold text-base">
+              <span>Net Monthly Cash Flow</span>
+              <span id="outNet">$0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const fmt = (n) => '$' + Math.round(n).toLocaleString();
+    function calc() {
+      const address = document.getElementById('address').value || 'Subject Property';
+      const price = +document.getElementById('price').value || 0;
+      const downPct = (+document.getElementById('downPct').value || 0) / 100;
+      const rate = (+document.getElementById('rate').value || 0) / 100 / 12;
+      const n = (+document.getElementById('term').value || 30) * 12;
+      const rehab = +document.getElementById('rehab').value || 0;
+      const rent = +document.getElementById('rent').value || 0;
+      const taxesIns = +document.getElementById('taxesIns').value || 0;
+      const reservePct = (+document.getElementById('reservePct').value || 0) / 100;
+
+      const loan = price * (1 - downPct);
+      const downAmt = price * downPct;
+      const totalCash = downAmt + rehab;
+      const pi = rate > 0 ? loan * (rate * Math.pow(1 + rate, n)) / (Math.pow(1 + rate, n) - 1) : loan / n;
+      const reserve = rent * reservePct;
+      const netCashFlow = rent - pi - taxesIns - reserve;
+      const annualNOI = (rent - taxesIns - reserve) * 12;
+      const coc = totalCash > 0 ? ((netCashFlow * 12) / totalCash) * 100 : 0;
+      const cap = price > 0 ? (annualNOI / price) * 100 : 0;
+      const onePct = price > 0 ? (rent / price) * 100 : 0;
+
+      document.getElementById('addressDisplay').textContent = address;
+      document.getElementById('totalCash').textContent = fmt(totalCash);
+      document.getElementById('coc').textContent = coc.toFixed(1) + '%';
+      document.getElementById('capRate').textContent = cap.toFixed(1) + '%';
+      document.getElementById('onePct').textContent = onePct.toFixed(2) + '%';
+      document.getElementById('outRent').textContent = fmt(rent);
+      document.getElementById('outPI').textContent = '-' + fmt(pi);
+      document.getElementById('outTI').textContent = '-' + fmt(taxesIns);
+      document.getElementById('outReserve').textContent = '-' + fmt(reserve);
+      document.getElementById('outNet').textContent = fmt(netCashFlow);
+      document.getElementById('cashFlowBadge').textContent = fmt(netCashFlow) + '/mo';
+
+      const verdictBox = document.getElementById('verdictBox');
+      const verdictText = document.getElementById('verdictText');
+      if (netCashFlow >= 250 && coc >= 8) {
+        verdictText.textContent = 'Strong Deal';
+        verdictBox.className = 'rounded-2xl p-6 border bg-emerald-950/40 border-emerald-500/40';
+      } else if (netCashFlow >= 0) {
+        verdictText.textContent = 'Marginal / Negotiate';
+        verdictBox.className = 'rounded-2xl p-6 border bg-amber-950/40 border-amber-500/40';
+      } else {
+        verdictText.textContent = 'Pass (Negative Cash Flow)';
+        verdictBox.className = 'rounded-2xl p-6 border bg-rose-950/40 border-rose-500/40';
+      }
+    }
+    calc();
+  </script>
+</body>
+</html>
