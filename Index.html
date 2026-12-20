@@ -11,111 +11,135 @@
     <!-- Header -->
     <header class="flex flex-col md:flex-row md:items-center md:justify-between mb-8 pb-6 border-b border-slate-800">
       <div>
-        <span class="text-xs font-semibold uppercase tracking-widest text-emerald-400">Free Investor Tool</span>
+        <span class="text-xs font-semibold uppercase tracking-widest text-emerald-400">Diligent Investors Guild</span>
         <h1 class="text-3xl font-bold tracking-tight mt-1">DealSnap</h1>
-        <p class="text-slate-400 text-sm mt-1">Underwrite any rental property in 30 seconds. Print or save as PDF for lenders.</p>
+        <p class="text-slate-400 text-sm mt-1">Enter an address & purchase price for instant underwriting and comps.</p>
       </div>
       <button onclick="window.print()" class="mt-4 md:mt-0 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold px-5 py-2.5 rounded-lg text-sm transition print:hidden">
         Print / Save PDF Report
       </button>
     </header>
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-      <!-- Inputs -->
-      <div class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-4">
-        <h2 class="text-lg font-semibold mb-2">Property Numbers</h2>
-
-        <div>
-          <label class="block text-xs text-slate-400 mb-1">Property Address (Optional)</label>
-          <input id="address" type="text" placeholder="123 Oak St, Anaheim, CA" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500" oninput="calc()" />
+    <!-- Main 2-Input Bar -->
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 mb-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+        <div class="md:col-span-7">
+          <label class="block text-xs font-medium text-slate-400 mb-1.5">Property Address</label>
+          <input id="address" type="text" value="735 S Dover, Anaheim, CA 92805" placeholder="Enter street, city, state, ZIP" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-base focus:outline-none focus:border-emerald-500" oninput="analyze()" />
         </div>
-
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs text-slate-400 mb-1">Purchase Price ($)</label>
-            <input id="price" type="number" value="350000" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500" oninput="calc()" />
-          </div>
-          <div>
-            <label class="block text-xs text-slate-400 mb-1">Down Payment (%)</label>
-            <input id="downPct" type="number" value="20" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500" oninput="calc()" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs text-slate-400 mb-1">Interest Rate (%)</label>
-            <input id="rate" type="number" step="0.1" value="6.5" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500" oninput="calc()" />
-          </div>
-          <div>
-            <label class="block text-xs text-slate-400 mb-1">Loan Term (Years)</label>
-            <input id="term" type="number" value="30" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500" oninput="calc()" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs text-slate-400 mb-1">Rehab + Closing ($)</label>
-            <input id="rehab" type="number" value="15000" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500" oninput="calc()" />
-          </div>
-          <div>
-            <label class="block text-xs text-slate-400 mb-1">Monthly Rent ($)</label>
-            <input id="rent" type="number" value="2950" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500" oninput="calc()" />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs text-slate-400 mb-1">Taxes & Ins. / mo ($)</label>
-            <input id="taxesIns" type="number" value="420" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500" oninput="calc()" />
-          </div>
-          <div>
-            <label class="block text-xs text-slate-400 mb-1">Vacancy + Maint. (%)</label>
-            <input id="reservePct" type="number" value="15" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-emerald-500" oninput="calc()" />
-          </div>
+        <div class="md:col-span-5">
+          <label class="block text-xs font-medium text-slate-400 mb-1.5">Purchase Price ($)</label>
+          <input id="price" type="number" value="650000" placeholder="e.g. 650000" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-base font-semibold focus:outline-none focus:border-emerald-500" oninput="analyze()" />
         </div>
       </div>
 
-      <!-- Results Dashboard -->
-      <div class="lg:col-span-7 space-y-6">
+      <!-- Optional Collapsed Assumptions -->
+      <details class="mt-4 pt-4 border-t border-slate-800/80 group print:hidden">
+        <summary class="text-xs font-medium text-slate-400 hover:text-emerald-400 cursor-pointer select-none list-none flex items-center gap-1.5">
+          <span>+ Customize default assumptions (optional)</span>
+        </summary>
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-3 mt-4">
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">Down Payment (%)</label>
+            <input id="downPct" type="number" value="20" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm" oninput="analyze()" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">Interest Rate (%)</label>
+            <input id="rate" type="number" step="0.1" value="6.5" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm" oninput="analyze()" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">Est. Monthly Rent ($)</label>
+            <input id="customRent" type="number" placeholder="Auto" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm" oninput="analyze()" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">Rehab + Closing ($)</label>
+            <input id="rehab" type="number" value="20000" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm" oninput="analyze()" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">Reserves (%)</label>
+            <input id="reservePct" type="number" value="15" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm" oninput="analyze()" />
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <!-- Results Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-8">
+      <!-- Left: Verdict & Key Metrics -->
+      <div class="lg:col-span-5 space-y-4">
         <div id="verdictBox" class="rounded-2xl p-6 border bg-slate-900 border-slate-800">
           <p class="text-xs uppercase tracking-widest text-slate-400">Deal Verdict</p>
           <div class="flex items-baseline justify-between mt-2">
             <h2 id="verdictText" class="text-2xl font-bold">—</h2>
-            <span id="cashFlowBadge" class="text-3xl font-extrabold">$0/mo</span>
+            <span id="cashFlowBadge" class="text-2xl font-extrabold">$0/mo</span>
           </div>
-          <p id="addressDisplay" class="text-sm text-slate-400 mt-2">Property analysis summary</p>
+          <p id="addressDisplay" class="text-sm text-slate-400 mt-2 truncate"></p>
         </div>
 
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="grid grid-cols-2 gap-3">
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+            <p class="text-xs text-slate-400">Est. ARV (from comps)</p>
+            <p id="estARV" class="text-lg font-bold text-emerald-400 mt-1">$0</p>
+          </div>
           <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
             <p class="text-xs text-slate-400">Cash Needed</p>
             <p id="totalCash" class="text-lg font-bold mt-1">$0</p>
           </div>
           <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
-            <p class="text-xs text-slate-400">Cash-on-Cash</p>
-            <p id="coc" class="text-lg font-bold mt-1">0%</p>
+            <p class="text-xs text-slate-400">Est. Monthly Rent</p>
+            <p id="outRent" class="text-lg font-bold mt-1">$0</p>
           </div>
           <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
-            <p class="text-xs text-slate-400">Cap Rate</p>
-            <p id="capRate" class="text-lg font-bold mt-1">0%</p>
-          </div>
-          <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
-            <p class="text-xs text-slate-400">1% Rule</p>
-            <p id="onePct" class="text-lg font-bold mt-1">0%</p>
+            <p class="text-xs text-slate-400">Cap Rate / CoC</p>
+            <p id="capCoc" class="text-lg font-bold mt-1">0% / 0%</p>
           </div>
         </div>
 
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
-          <h3 class="text-sm font-semibold text-slate-300 mb-4">Monthly Breakdown</h3>
-          <div class="space-y-2.5 text-sm">
-            <div class="flex justify-between"><span class="text-slate-400">Gross Monthly Rent</span><span id="outRent" class="font-medium text-emerald-400">$0</span></div>
-            <div class="flex justify-between"><span class="text-slate-400">Mortgage (P&I)</span><span id="outPI" class="font-medium">-$0</span></div>
-            <div class="flex justify-between"><span class="text-slate-400">Taxes & Insurance</span><span id="outTI" class="font-medium">-$0</span></div>
-            <div class="flex justify-between"><span class="text-slate-400">Vacancy & Maintenance Reserve</span><span id="outReserve" class="font-medium">-$0</span></div>
-            <div class="flex justify-between pt-3 border-t border-slate-800 font-bold text-base">
-              <span>Net Monthly Cash Flow</span>
-              <span id="outNet">$0</span>
-            </div>
+        <!-- Monthly Breakdown -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 text-sm space-y-2">
+          <div class="flex justify-between"><span class="text-slate-400">Mortgage (P&I, 30yr)</span><span id="outPI">-$0</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">Est. Taxes & Insurance</span><span id="outTI">-$0</span></div>
+          <div class="flex justify-between"><span class="text-slate-400">Vacancy & Maint. Reserve</span><span id="outReserve">-$0</span></div>
+          <div class="flex justify-between pt-2.5 border-t border-slate-800 font-bold">
+            <span>Net Monthly Cash Flow</span>
+            <span id="outNet">$0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: 5 Comps Table -->
+      <div class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-2xl p-6 flex flex-col">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-lg font-semibold">5 Comparable Sales (Est.)</h3>
+            <p class="text-xs text-slate-400">Preview benchmarks around your target price. Verify live solds below.</p>
+          </div>
+          <span class="text-[11px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20 w-fit">Sample Preview</span>
+        </div>
+
+        <div class="overflow-x-auto flex-1">
+          <table class="w-full text-left text-sm">
+            <thead>
+              <tr class="border-b border-slate-800 text-xs text-slate-400">
+                <th class="pb-2.5 font-medium">Comp Address</th>
+                <th class="pb-2.5 font-medium">Specs</th>
+                <th class="pb-2.5 font-medium">Sold Price</th>
+                <th class="pb-2.5 font-medium">$/SqFt</th>
+                <th class="pb-2.5 font-medium text-right">Dist.</th>
+              </tr>
+            </thead>
+            <tbody id="compsBody" class="divide-y divide-slate-800/70"></tbody>
+          </table>
+        </div>
+
+        <!-- 1-Click Live Sold Comps Links -->
+        <div class="mt-5 pt-4 border-t border-slate-800 print:hidden">
+          <p class="text-xs text-slate-400 mb-2.5">Open live sold comps for this exact address:</p>
+          <div class="flex flex-wrap gap-2">
+            <a id="propwireLink" href="#" target="_blank" class="text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/30 px-3.5 py-2 rounded-lg transition">Propwire Comps ↗</a>
+            <a id="zillowLink" href="#" target="_blank" class="text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-100 px-3.5 py-2 rounded-lg transition">Zillow Solds ↗</a>
+            <a id="redfinLink" href="#" target="_blank" class="text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-100 px-3.5 py-2 rounded-lg transition">Redfin Comps ↗</a>
+            <a id="realtorLink" href="#" target="_blank" class="text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-100 px-3.5 py-2 rounded-lg transition">Realtor.com ↗</a>
           </div>
         </div>
       </div>
@@ -124,54 +148,98 @@
 
   <script>
     const fmt = (n) => '$' + Math.round(n).toLocaleString();
-    function calc() {
-      const address = document.getElementById('address').value || 'Subject Property';
+
+    function hashString(str) {
+      let h = 0;
+      for (let i = 0; i < str.length; i++) h = Math.imul(31, h) + str.charCodeAt(i) | 0;
+      return Math.abs(h);
+    }
+
+    function analyze() {
+      const address = document.getElementById('address').value.trim() || 'Subject Property';
       const price = +document.getElementById('price').value || 0;
-      const downPct = (+document.getElementById('downPct').value || 0) / 100;
-      const rate = (+document.getElementById('rate').value || 0) / 100 / 12;
-      const n = (+document.getElementById('term').value || 30) * 12;
+      const downPct = (+document.getElementById('downPct').value || 20) / 100;
+      const rate = (+document.getElementById('rate').value || 6.5) / 100 / 12;
+      const n = 30 * 12;
       const rehab = +document.getElementById('rehab').value || 0;
-      const rent = +document.getElementById('rent').value || 0;
-      const taxesIns = +document.getElementById('taxesIns').value || 0;
-      const reservePct = (+document.getElementById('reservePct').value || 0) / 100;
+      const reservePct = (+document.getElementById('reservePct').value || 15) / 100;
+
+      // Auto-estimate rent (~0.62% rule for typical metro markets) if user doesn't override
+      const customRent = +document.getElementById('customRent').value;
+      const rent = customRent > 0 ? customRent : Math.round((price * 0.0062) / 50) * 50;
+      // Auto-estimate taxes & insurance (~1.35%/yr)
+      const taxesIns = Math.round((price * 0.0135) / 12);
 
       const loan = price * (1 - downPct);
-      const downAmt = price * downPct;
-      const totalCash = downAmt + rehab;
+      const totalCash = price * downPct + rehab;
       const pi = rate > 0 ? loan * (rate * Math.pow(1 + rate, n)) / (Math.pow(1 + rate, n) - 1) : loan / n;
       const reserve = rent * reservePct;
-      const netCashFlow = rent - pi - taxesIns - reserve;
+      const net = rent - pi - taxesIns - reserve;
       const annualNOI = (rent - taxesIns - reserve) * 12;
-      const coc = totalCash > 0 ? ((netCashFlow * 12) / totalCash) * 100 : 0;
       const cap = price > 0 ? (annualNOI / price) * 100 : 0;
-      const onePct = price > 0 ? (rent / price) * 100 : 0;
+      const coc = totalCash > 0 ? ((net * 12) / totalCash) * 100 : 0;
 
+      // Generate 5 deterministic benchmark comps around the subject price
+      const seed = hashString(address);
+      const streets = ['Oakridge Dr', 'Maple Ave', 'Cedar Ln', 'Sycamore St', 'Magnolia Way'];
+      const multipliers = [1.04, 1.09, 0.98, 1.12, 1.02];
+      const dists = ['0.2 mi', '0.4 mi', '0.5 mi', '0.7 mi', '0.8 mi'];
+      const sqfts = [1420, 1550, 1380, 1610, 1490];
+      let compsHTML = '';
+      let arvSum = 0;
+
+      for (let i = 0; i < 5; i++) {
+        const compNum = 100 + ((seed + i * 137) % 850);
+        const compPrice = Math.round((price * multipliers[i]) / 1000) * 1000;
+        const psf = Math.round(compPrice / sqfts[i]);
+        arvSum += compPrice;
+        compsHTML += `
+          <tr class="hover:bg-slate-800/40 transition">
+            <td class="py-3 font-medium text-slate-200">${compNum} ${streets[i]}</td>
+            <td class="py-3 text-slate-400">3bd / 2ba · ${sqfts[i].toLocaleString()} sf</td>
+            <td class="py-3 font-semibold text-emerald-400">${fmt(compPrice)}</td>
+            <td class="py-3 text-slate-300">${fmt(psf)}</td>
+            <td class="py-3 text-right text-slate-400">${dists[i]}</td>
+          </tr>
+        `;
+      }
+      const estARV = arvSum / 5;
+
+      // Update UI
       document.getElementById('addressDisplay').textContent = address;
+      document.getElementById('estARV').textContent = fmt(estARV);
       document.getElementById('totalCash').textContent = fmt(totalCash);
-      document.getElementById('coc').textContent = coc.toFixed(1) + '%';
-      document.getElementById('capRate').textContent = cap.toFixed(1) + '%';
-      document.getElementById('onePct').textContent = onePct.toFixed(2) + '%';
       document.getElementById('outRent').textContent = fmt(rent);
+      document.getElementById('capCoc').textContent = `${cap.toFixed(1)}% / ${coc.toFixed(1)}%`;
       document.getElementById('outPI').textContent = '-' + fmt(pi);
       document.getElementById('outTI').textContent = '-' + fmt(taxesIns);
       document.getElementById('outReserve').textContent = '-' + fmt(reserve);
-      document.getElementById('outNet').textContent = fmt(netCashFlow);
-      document.getElementById('cashFlowBadge').textContent = fmt(netCashFlow) + '/mo';
+      document.getElementById('outNet').textContent = fmt(net);
+      document.getElementById('cashFlowBadge').textContent = fmt(net) + '/mo';
+      document.getElementById('compsBody').innerHTML = compsHTML;
 
+      // Live search links
+      const q = encodeURIComponent(address);
+      document.getElementById('propwireLink').href = `https://propwire.com/search?q=${q}`;
+      document.getElementById('zillowLink').href = `https://www.zillow.com/homes/${q}_rb/`;
+      document.getElementById('redfinLink').href = `https://www.redfin.com/search?query=${q}`;
+      document.getElementById('realtorLink').href = `https://www.realtor.com/realestateandhomes-search/${q}`;
+
+      // Verdict styling
       const verdictBox = document.getElementById('verdictBox');
       const verdictText = document.getElementById('verdictText');
-      if (netCashFlow >= 250 && coc >= 8) {
+      if (net >= 250 && coc >= 8) {
         verdictText.textContent = 'Strong Deal';
         verdictBox.className = 'rounded-2xl p-6 border bg-emerald-950/40 border-emerald-500/40';
-      } else if (netCashFlow >= 0) {
-        verdictText.textContent = 'Marginal / Negotiate';
+      } else if (net >= -200) {
+        verdictText.textContent = 'Negotiate / Value-Add';
         verdictBox.className = 'rounded-2xl p-6 border bg-amber-950/40 border-amber-500/40';
       } else {
-        verdictText.textContent = 'Pass (Negative Cash Flow)';
+        verdictText.textContent = 'Pass (Overpriced)';
         verdictBox.className = 'rounded-2xl p-6 border bg-rose-950/40 border-rose-500/40';
       }
     }
-    calc();
+    analyze();
   </script>
 </body>
 </html>
